@@ -4,12 +4,13 @@ import Breadcrumbs from "@/app/_components/ui/breadcrumbs/breadcrumbs";
 import Filter from "@/app/_components/ui/filter/filter";
 import { Icon } from "@iconify/react";
 import Sort from "@/app/_components/ui/sort/sort";
-import { Suspense, use, useState } from "react";
+import { Suspense, use } from "react";
 import ButtonSecondary from "@/app/_components/ui/button-secondary/button-secondary";
 import ShopNavbar from "@/app/_components/common/shop-navbar/shop-navbar";
 import Navbar from "@/app/_components/common/navbar/navbar";
 import Footer from "@/app/_components/common/footer/footer";
 import ProductCard from "@/app/_components/ui/product-card/product-card";
+import { useFilterToggle, usePriceFilter } from "@/app/sharedCode/CustomsHook";
 
 export default function Page({
   params,
@@ -20,10 +21,11 @@ export default function Page({
 }) {
   const { category } = use(params);
 
-  const [isFilterActive, setFilterAsActive] = useState<boolean>(false);
-  const [childData, setChildData] = useState<number>(999);
+  const { isFilterActive, setFilterAsActive } = useFilterToggle();
+  const { isPrice, setPrice } = usePriceFilter();
+
   const handleData = (price: number) => {
-    setChildData(price);
+    setPrice(price);
   };
 
   return (
@@ -48,7 +50,7 @@ export default function Page({
           />
           <section className={styles.contentContainer}>
             <Suspense>
-              <ProductCard category={category} priceMax={childData} tags={[]} />
+              <ProductCard category={category} priceMax={isPrice} tags={[]} />
             </Suspense>
           </section>
         </section>

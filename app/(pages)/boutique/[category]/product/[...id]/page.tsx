@@ -4,13 +4,14 @@ import Breadcrumbs from "@/app/_components/ui/breadcrumbs/breadcrumbs";
 import { GetShopsById } from "@/app/middleware/shop";
 import Image from "next/image";
 import styles from "../product.module.css";
-import { use } from "react";
+import { use, useState } from "react";
 import ButtonSecondary from "@/app/_components/ui/button-secondary/button-secondary";
 import QuickActionButton from "@/app/_components/common/quick-action/quick-action";
 import ItemQuantity from "@/app/_components/common/item-quantity/item-quantity";
 import ButtonPrimary from "@/app/_components/ui/button-primary/button-primary";
 import Navbar from "@/app/_components/common/navbar/navbar";
 import ColorPalette from "@/app/_components/ui/color-palette/color-palette";
+import useLocalStorage from "@/app/sharedCode/actions";
 
 export default function Page({
   params,
@@ -18,6 +19,14 @@ export default function Page({
   params: Promise<{ category: string; id: number }>;
 }) {
   const { category, id } = use(params);
+
+  const [value, setValue] = useLocalStorage("Cart", "");
+
+  const [cartItem, setCartItem] = useState(value);
+
+  const saveToLocalStorage = () => {
+    setValue(cartItem);
+  };
 
   const productDetails = GetShopsById(category, id);
 
@@ -105,7 +114,13 @@ export default function Page({
                   toggleFavorite={true}
                   toggleWishlist={true}
                 />
-                <ButtonPrimary>Ajouter au panier</ButtonPrimary>
+                <ButtonPrimary
+                  onClick={() =>
+                    saveToLocalStorage(`${category}, ${data.id}, 10, red, XXL`)
+                  }
+                >
+                  Ajouter au panier
+                </ButtonPrimary>
               </div>
             </article>
           </section>

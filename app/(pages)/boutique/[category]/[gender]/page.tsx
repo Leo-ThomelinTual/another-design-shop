@@ -1,13 +1,16 @@
 "use client";
 
 import styles from "../../shop.module.css";
-import { use, useState } from "react";
+import { Suspense, use } from "react";
 import ButtonPrimary from "@/app/_components/ui/button-primary/button-primary";
 import Filter from "@/app/_components/ui/filter/filter";
 import Breadcrumbs from "@/app/_components/ui/breadcrumbs/breadcrumbs";
 import { Icon } from "@iconify/react";
 import Sort from "@/app/_components/ui/sort/sort";
 import ProductCard from "@/app/_components/ui/product-card/product-card";
+import Navbar from "@/app/_components/common/navbar/navbar";
+import ShopNavbar from "@/app/_components/common/shop-navbar/shop-navbar";
+import { useFilterToggle, usePriceFilter } from "@/app/sharedCode/CustomsHook";
 
 export default function Page({
   params,
@@ -16,22 +19,24 @@ export default function Page({
   params: Promise<{ category: string; gender: string; index: string }>;
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
-  const [isFilterActive, setIsFilterActive] = useState<boolean>(false);
-  const [childData, setChildData] = useState<number>(999);
-
   const { category } = use(params);
 
+  const { isFilterActive, setFilterAsActive } = useFilterToggle();
+  const { isPrice, setPrice } = usePriceFilter();
+
   const handleData = (price: number) => {
-    setChildData(price);
+    setPrice(price);
   };
 
   return (
     <>
-      <main>
+      <Navbar />
+      <ShopNavbar />
+      <main className={styles.shopLayout}>
         <Breadcrumbs />
         <section className={styles.shopContainer}>
           <div className={styles.filterContainer}>
-            <ButtonPrimary onClick={() => setIsFilterActive(!isFilterActive)}>
+            <ButtonPrimary onClick={() => setFilterAsActive(!isFilterActive)}>
               <Icon fontSize={24} icon="mdi:filter" />
               Ouvrir le filtre
             </ButtonPrimary>
@@ -40,11 +45,13 @@ export default function Page({
           <Filter
             className={styles.filter}
             onPriceChange={handleData}
+            setIsFilterActive={setFilterAsActive}
             isFilterActive={isFilterActive}
-            setIsFilterActive={setIsFilterActive}
           />
           <section className={styles.contentContainer}>
-            <ProductCard category={category} priceMax={childData} tags={[]} />
+            <Suspense>
+              <ProductCard category={category} priceMax={isPrice} tags={[]} />
+            </Suspense>
           </section>
         </section>
       </main>

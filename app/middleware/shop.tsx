@@ -10,6 +10,7 @@ interface ShopData {
   price: number;
 }
 
+// Get all the product frome a spécifique catégorie
 export function GetShops(category: string) {
   const [data, setData] = useState<ShopData[]>([]);
 
@@ -24,6 +25,7 @@ export function GetShops(category: string) {
   return data;
 }
 
+// Get spécifique product id from the db
 export function GetShopsById(category: string, id: number) {
   const [data, setData] = useState<ShopData[]>([]);
   useEffect(() => {

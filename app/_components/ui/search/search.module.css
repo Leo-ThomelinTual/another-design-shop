@@ -15,6 +15,9 @@
     color: var(--muted);
     border-radius: 500px;
 }
+.searchBar::placeholder {
+    font-weight: bold;
+}
 
 .searchButton {
     position: absolute;

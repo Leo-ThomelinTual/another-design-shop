@@ -7,7 +7,6 @@ const Search = () => {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const handleSearch = (term: string) => console.log(term);
-  // const searchbar = document.querySelector("#input-search-bar");
 
   return !pathname.indexOf("/boutique") ? (
     <div className={styles.searchBarContainer}>

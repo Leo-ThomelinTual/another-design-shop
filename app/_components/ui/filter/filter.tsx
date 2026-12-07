@@ -1,8 +1,8 @@
 "use client";
-import { useState } from "react";
 import styles from "./filter.module.css";
 import { brands, sizes, sizeShoes } from "@/app/_lib/dataFilter";
 import ButtonPrimary from "../button-primary/button-primary";
+import { usePriceFilter } from "@/app/sharedCode/CustomsHook";
 
 type FilterProps = {
   onPriceChange: (price: number) => void;
@@ -17,15 +17,12 @@ const Filter = ({
   setIsFilterActive,
   className,
 }: FilterProps) => {
-  const [filterPrice, setFilterPrice] = useState<number>(500);
-  // const [isChecked, setIsChecked] = useState<string>("true");
+  const { isPrice, setPrice } = usePriceFilter();
 
   const handleInputChangePrice = (e: number) => {
-    setFilterPrice(e);
+    setPrice(e);
     onPriceChange(e);
   };
-
-  const handleInputChangeCheckbox = () => console.log("temp");
 
   // const handleInputChangeCheckbox = (
   //   event: React.ChangeEvent<HTMLInputElement>,
@@ -57,14 +54,14 @@ const Filter = ({
       <ul className={styles.rowFilterList}>
         <li className={styles.filterListPrice}>
           <label htmlFor="price">
-            Prix &gt; <output>{filterPrice}</output>€
+            Prix &gt; <output>{isPrice}</output>€
           </label>
           <input
             onChange={(e) => handleInputChangePrice(+e.target.value)}
             type="range"
             id="price_range"
             name="price"
-            defaultValue={filterPrice}
+            defaultValue={isPrice}
             min="10"
             max="1000"
             step="10"
@@ -83,7 +80,7 @@ const Filter = ({
             <input
               type="checkbox"
               name={size.sizeName}
-              onChange={() => handleInputChangeCheckbox()} // (event)
+              // (event)
             />
             <label className={styles.sizeNameLabel} htmlFor={size.sizeName}>
               {size.sizeName}
@@ -96,11 +93,7 @@ const Filter = ({
       <ul className={styles.rowFilterList}>
         {brands.map((brand) => (
           <li key={brand.id}>
-            <input
-              type="checkbox"
-              name={brand.name}
-              onChange={() => handleInputChangeCheckbox()}
-            />
+            <input type="checkbox" name={brand.name} />
             <label htmlFor={brand.name}>{brand.name}</label>
           </li>
         ))}
@@ -109,11 +102,7 @@ const Filter = ({
       <ul className={styles.columnFilterList}>
         {sizeShoes.map((sizeShoe) => (
           <li key={sizeShoe.id}>
-            <input
-              type="checkbox"
-              name={sizeShoe.sizeShoes}
-              onChange={() => handleInputChangeCheckbox()}
-            />
+            <input type="checkbox" name={sizeShoe.sizeShoes} />
             <label htmlFor={sizeShoe.sizeShoes}>{sizeShoe.sizeShoes}</label>
           </li>
         ))}

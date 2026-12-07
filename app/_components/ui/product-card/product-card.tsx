@@ -17,7 +17,6 @@ interface productCardProps {
 
 const ProductCard = ({ tags, priceMax, category }: productCardProps) => {
   const [isLoading, setIsLoading] = useState(true);
-
   const data = GetShops(category);
 
   useEffect(() => {
@@ -34,11 +33,10 @@ const ProductCard = ({ tags, priceMax, category }: productCardProps) => {
   }, [category]);
 
   if (isLoading) {
-    return <div>Chargement des produits</div>;
+    return <div>Chargement des produits en cours...</div>;
   }
 
   const filteredProducts = data.filter((data) => data.price <= priceMax);
-
   if (filteredProducts.length === 0) {
     return (
       <div>

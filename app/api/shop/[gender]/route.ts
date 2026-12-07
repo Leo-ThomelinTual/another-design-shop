@@ -4,22 +4,26 @@ import { NextRequest, NextResponse } from "next/server";
 
 const connectionParams = GetDBSettings();
 
-export async function GET(req: NextRequest, { params }: { params: Promise<{ gender: string }> },
+export async function GET(
+  req: NextRequest,
+  { params }: { params: Promise<{ gender: string }> },
 ) {
   try {
-    const availableType = ["homme", "femme", "ado", "enfant"];
+    const availableType = ["homme", "femme"];
     const gender = (await params).gender;
 
-    let get_product_query = ''
+    let get_product_query = "";
 
     if (availableType.indexOf(gender) > -1) {
       if (gender === availableType[0]) {
-      get_product_query = 'SELECT * FROM homme';
+        get_product_query = "SELECT * FROM homme";
       } else if (gender === availableType[1]) {
-        get_product_query = 'SELECT * FROM femme';
+        get_product_query = "SELECT * FROM femme";
       }
     } else {
-      console.log("Erreur vous essayez d'accéder à un type inconnu ou non autorisé");
+      console.log(
+        "Erreur vous essayez d'accéder à un type inconnu ou non autorisé",
+      );
     }
 
     const connection = await mysql.createConnection(connectionParams);
@@ -32,14 +36,14 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ gend
 
     return NextResponse.json(products);
   } catch (err) {
-    console.log('ERROR: API - ', (err as Error).message)
+    console.log("ERROR: API - ", (err as Error).message);
 
     const response = {
       error: (err as Error).message,
 
       returnedStatus: 200,
-    }
+    };
 
-    return NextResponse.json(response, { status: 200 })
+    return NextResponse.json(response, { status: 200 });
   }
 }
