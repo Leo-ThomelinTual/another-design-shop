@@ -2,8 +2,9 @@
 import Image from "next/image";
 import styles from "./product-card.module.css";
 import Link from "next/link";
-import { GetShops } from "@/app/middleware/shop";
+// import { GetShops } from "@/app/middleware/shop";
 import { useEffect, useState } from "react";
+import { products } from "@/app/_lib/data";
 
 interface productCardProps {
   // isProductShoes?: boolean | false;
@@ -15,7 +16,7 @@ interface productCardProps {
 
 const ProductCard = ({ priceMax, category }: productCardProps) => {
   const [isLoading, setIsLoading] = useState(true);
-  const data = GetShops(category);
+  // const data = GetShops(category);
 
   useEffect(() => {
     const Loading = async () => {
@@ -34,7 +35,7 @@ const ProductCard = ({ priceMax, category }: productCardProps) => {
     return <div>Chargement des produits en cours...</div>;
   }
 
-  const filteredProducts = data.filter((data) => data.price <= priceMax);
+  const filteredProducts = products.filter((data) => data.price <= priceMax);
   if (filteredProducts.length === 0) {
     return (
       <div>
@@ -54,7 +55,9 @@ const ProductCard = ({ priceMax, category }: productCardProps) => {
           <Image
             className={styles.image}
             src={
-              data.image ? `/img/${data.image}` : `/img/placeholder_product.jpg`
+              data.image[0]
+                ? `/img/${data.image[0]}`
+                : `/img/placeholder_product.jpg`
             }
             alt={data.alt}
             width={500}

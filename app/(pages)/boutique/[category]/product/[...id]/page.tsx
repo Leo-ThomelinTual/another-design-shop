@@ -1,7 +1,7 @@
 "use client";
 
 import Breadcrumbs from "@/app/_components/ui/breadcrumbs/breadcrumbs";
-import { GetShopsById } from "@/app/middleware/shop";
+// import { GetShopsById } from "@/app/middleware/shop";
 import Image from "next/image";
 import styles from "../product.module.css";
 import { use, useState } from "react";
@@ -11,6 +11,7 @@ import ItemQuantity from "@/app/_components/common/item-quantity/item-quantity";
 import ButtonPrimary from "@/app/_components/ui/button-primary/button-primary";
 import Navbar from "@/app/_components/common/navbar/navbar";
 import ColorPalette from "@/app/_components/ui/color-palette/color-palette";
+import { products } from "@/app/_lib/data";
 
 export default function Page({
   params,
@@ -27,7 +28,8 @@ export default function Page({
   //     setValue(cartItem);
   //   };
 
-  const productDetails = GetShopsById(category, id);
+  // const productDetails = GetShopsById(category, id);
+  const productsDetails = [products[1]];
 
   return (
     <>
@@ -35,15 +37,15 @@ export default function Page({
       <main className={styles.main}>
         <Breadcrumbs />
         <ButtonSecondary href="/homepage">Retour</ButtonSecondary>
-        {productDetails.map((data) => (
+        {productsDetails.map((data) => (
           <section key={data.id} className={styles.detailGrid}>
             <article className={styles.detailImageContainer}>
-              {productDetails.map((data, index) => (
+              {productsDetails.map((data, index) => (
                 <div className={styles.detailProductImageContainer} key={index}>
                   <Image
                     src={
                       data.image
-                        ? `/img/${data.image}`
+                        ? `/img/${data.image[index]}`
                         : `/img/placeholder_product.jpg`
                     }
                     alt={data.alt}
