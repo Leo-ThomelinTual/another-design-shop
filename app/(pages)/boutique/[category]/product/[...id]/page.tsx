@@ -11,7 +11,6 @@ import ItemQuantity from "@/app/_components/common/item-quantity/item-quantity";
 import ButtonPrimary from "@/app/_components/ui/button-primary/button-primary";
 import Navbar from "@/app/_components/common/navbar/navbar";
 import ColorPalette from "@/app/_components/ui/color-palette/color-palette";
-import useLocalStorage from "@/app/sharedCode/LocalStorage";
 
 export default function Page({
   params,
@@ -19,14 +18,14 @@ export default function Page({
   params: Promise<{ category: string; id: number }>;
 }) {
   const { category, id } = use(params);
-
-  const [value, setValue] = useLocalStorage("Cart", "");
-
-  const [cartItem, setCartItem] = useState(value);
-
-  const saveToLocalStorage = () => {
-    setValue(cartItem);
-  };
+  //
+  //   const [value, setValue] = useLocalStorage("Cart", "");
+  //
+  //   const [cartItem, setCartItem] = useState(value);
+  //
+  //   const saveToLocalStorage = () => {
+  //     setValue(cartItem);
+  //   };
 
   const productDetails = GetShopsById(category, id);
 
