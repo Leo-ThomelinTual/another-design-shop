@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import React from "react";
 import styles from "./button-secondary.module.css";
 import { useRouter } from "next/navigation";
@@ -11,8 +11,6 @@ interface ButtonSecondaryProps {
   href?: string;
 }
 
-
-
 const ButtonSecondary = ({
   children,
   onClick,
@@ -20,15 +18,19 @@ const ButtonSecondary = ({
   className,
   href,
 }: ButtonSecondaryProps) => {
-
-
   const router = useRouter();
   const handleRouting = (href: string) => {
-    router.push(href)
+    router.push(href);
   };
   return (
     <button
-      className={styles.button + " " + (isActive ? styles.buttonActive : null) + " " + className}
+      className={
+        styles.button +
+        " " +
+        (isActive ? styles.buttonActive : null) +
+        " " +
+        className
+      }
       onClick={href ? () => handleRouting(href) : onClick}
     >
       {children}

@@ -43,6 +43,7 @@ const Filter = ({
   //     isChecked,
   //   );
   // };
+  //
   return isFilterActive ? (
     <aside className={styles.filterContainer + " " + className}>
       <ButtonPrimary

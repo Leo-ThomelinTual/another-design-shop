@@ -50,7 +50,7 @@ export default function Page({
           />
           <section className={styles.contentContainer}>
             <Suspense>
-              <ProductCard category={category} priceMax={isPrice} tags={[]} />
+              <ProductCard category={category} priceMax={isPrice} />
             </Suspense>
           </section>
         </section>

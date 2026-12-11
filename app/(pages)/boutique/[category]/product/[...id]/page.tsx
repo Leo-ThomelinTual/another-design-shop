@@ -11,7 +11,7 @@ import ItemQuantity from "@/app/_components/common/item-quantity/item-quantity";
 import ButtonPrimary from "@/app/_components/ui/button-primary/button-primary";
 import Navbar from "@/app/_components/common/navbar/navbar";
 import ColorPalette from "@/app/_components/ui/color-palette/color-palette";
-import useLocalStorage from "@/app/sharedCode/actions";
+import useLocalStorage from "@/app/sharedCode/LocalStorage";
 
 export default function Page({
   params,
@@ -114,13 +114,7 @@ export default function Page({
                   toggleFavorite={true}
                   toggleWishlist={true}
                 />
-                <ButtonPrimary
-                  onClick={() =>
-                    saveToLocalStorage(`${category}, ${data.id}, 10, red, XXL`)
-                  }
-                >
-                  Ajouter au panier
-                </ButtonPrimary>
+                <ButtonPrimary>Ajouter au panier</ButtonPrimary>
               </div>
             </article>
           </section>

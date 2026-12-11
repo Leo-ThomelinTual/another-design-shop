@@ -1,7 +1,6 @@
 "use client";
 import styles from "./cart-item.module.css";
 import Image from "next/image";
-import Tags from "../../ui/tags/tags";
 import ItemQuantity from "../item-quantity/item-quantity";
 import QuickActionButton from "../quick-action/quick-action";
 import ColorPalette from "../../ui/color-palette/color-palette";
@@ -13,10 +12,7 @@ type CartItemProps = {
   productColor: string;
   productSize: string;
   productQuantity: number;
-  tags: string[];
 };
-
-type MyObj = { name: string; age: number };
 
 const CartItem = ({
   productId,
@@ -24,7 +20,6 @@ const CartItem = ({
   productColor,
   productQuantity,
   productSize,
-  tags,
 }: CartItemProps) => {
   const productDetails = GetShopsById(productCategory, productId);
 
@@ -43,11 +38,6 @@ const CartItem = ({
           />
           <div className={styles.cartProductDescription}>
             <h2>{data.title}</h2>
-            <div className={styles.TagsContainer}>
-              {tags.map((tag, index) => (
-                <Tags key={index}>{tag ? tag : ["homme", "femme"]}</Tags>
-              ))}
-            </div>
             <div className={styles.colorContainer}>
               <ColorPalette colorName={productColor} color={productColor} />
             </div>

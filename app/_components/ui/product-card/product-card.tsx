@@ -2,7 +2,6 @@
 import Image from "next/image";
 import styles from "./product-card.module.css";
 import Link from "next/link";
-import Tags from "../tags/tags";
 import { GetShops } from "@/app/middleware/shop";
 import { useEffect, useState } from "react";
 
@@ -10,12 +9,11 @@ interface productCardProps {
   // isProductShoes?: boolean | false;
   // isProductPants?: boolean | false;
   // isProductShirt?: boolean | false;
-  tags: string[];
   priceMax: number;
   category: string;
 }
 
-const ProductCard = ({ tags, priceMax, category }: productCardProps) => {
+const ProductCard = ({ priceMax, category }: productCardProps) => {
   const [isLoading, setIsLoading] = useState(true);
   const data = GetShops(category);
 
@@ -67,11 +65,6 @@ const ProductCard = ({ tags, priceMax, category }: productCardProps) => {
 
           <div className={styles.cardContent}>
             <h3 className={styles.cardTitle}>{data.title}</h3>
-            <div className={styles.tagsContainer}>
-              {tags.map((tag, index) => (
-                <Tags key={index}>{tag ? tag : ["homme", "femme"]}</Tags>
-              ))}
-            </div>
             <p>
               {data.description.length > 150
                 ? `${data.description.substring(0, 150)} ...`
